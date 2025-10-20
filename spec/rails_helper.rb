@@ -75,4 +75,10 @@ RSpec.configure do |config|
   config.after(:suite) do
     FileUtils.rm_rf(ActiveStorage::Blob.service.root)
   end
+
+  RSpec.configure do |config|
+    config.before(:each) do
+      ActionMailer::Base.deliveries.clear
+    end
+  end
 end

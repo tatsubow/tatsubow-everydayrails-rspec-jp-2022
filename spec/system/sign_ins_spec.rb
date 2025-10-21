@@ -1,9 +1,20 @@
 require 'rails_helper'
 
 RSpec.describe "SignIns", type: :system do
+  let(:user) { FactoryBot.create(:user) }
   before do
-    driven_by(:rack_test)
+    ActiveJob::Base.queue_adapter = :test
   end
 
-  pending "add some scenarios (or delete) #{__FILE__}"
+  scenario "user signs in" do
+    visit root_path
+    click_link "Sign In"
+    fill_in "Email", with: user.email
+    fill_in "Password", with: user.password
+    click_button "Log in"
+
+    expect {
+      GeocodeUserJob.perform_later(user)
+    }.to have_enqueued_job.with(user)
+  end
 end

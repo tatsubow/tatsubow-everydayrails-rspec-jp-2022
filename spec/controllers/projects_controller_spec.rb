@@ -244,6 +244,7 @@ RSpec.describe ProjectsController, type: :controller do
             before do
                 sign_in project.owner
             end
+            
             describe "as unsuccessful completion" do
                 before do
                     allow_any_instance_of(Project).

@@ -41,4 +41,14 @@ RSpec.describe "Projects", type: :system do
     expect(page).to have_content "Completed"
     expect(page).to_not have_button "Complete"
   end
+
+  scenario "user cannot see completed projects" do
+    user = FactoryBot.create(:user)
+    completed_project = FactoryBot.create(:project, owner: user, completed: true)
+    incomplete_project = FactoryBot.create(:project, owner: user, completed: false)
+    sign_in user
+    visit projects_path
+    expect(page).to_not have_content completed_project.name
+    expect(page).to have_content incomplete_project.name
+  end
 end

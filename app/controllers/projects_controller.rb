@@ -4,7 +4,7 @@ class ProjectsController < ApplicationController
 
   # GET /projects or /projects.json
   def index
-    @projects = current_user.projects
+    @projects = current_user.projects.where(completed: false)
   end
 
   # GET /projects/1 or /projects/1.json
@@ -72,6 +72,7 @@ class ProjectsController < ApplicationController
     def set_project
       @project = Project.find(params[:id])
     end
+
 
     # Only allow a list of trusted parameters through.
     def project_params

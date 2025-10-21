@@ -4,7 +4,7 @@ class ProjectsController < ApplicationController
 
   # GET /projects or /projects.json
   def index
-    @projects = current_user.projects
+    @projects = current_user.projects.where(completed: false)
   end
 
   # GET /projects/1 or /projects/1.json
@@ -59,9 +59,12 @@ class ProjectsController < ApplicationController
   end
 
   def complete
-    @project.update!(completed: true)
-    redirect_to @project,
-      notice: "Congratulations, this project is complete!"
+    if @project.update(completed: true)
+      redirect_to @project,
+        notice: "Congratulations, this project is complete!"
+    else
+      redirect_to @project, alert: "Unable to complete project."
+    end
   end
 
   private
@@ -69,6 +72,7 @@ class ProjectsController < ApplicationController
     def set_project
       @project = Project.find(params[:id])
     end
+
 
     # Only allow a list of trusted parameters through.
     def project_params
